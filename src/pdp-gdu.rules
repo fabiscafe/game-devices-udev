@@ -15,3 +15,7 @@ ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="0e6f", ATTRS{idProduct}==
 
 # PDP Victrix Pro FS-12 for PS4 & PS5; USB
 ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="0e6f", ATTRS{idProduct}=="020c", MODE="0660", TAG+="uaccess"
+
+# PDP LEGO Dimensions ToyPad; USB
+ACTION!="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="0e6f", ATTR{idProduct}=="0241", MODE="0660", TAG+="uaccess"
+ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="0e6f", ATTRS{idProduct}=="0241", MODE="0660", TAG+="uaccess"

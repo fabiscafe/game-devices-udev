@@ -165,6 +165,7 @@ If you're having trouble, consider reaching out to a Linux community for assista
 * Logic3 Rock Candy Wired Controller for Nintendo Switch (0e6f:0187)
 * PDP Afterglow Deluxe+ Wired Controller; USB (0e6f:0188)
 * PDP Victrix Pro FS-12 for PS4 & PS5; USB (0e6f:020c)
+* PDP LEGO Dimensions ToyPad; USB (0e6f:0241)
 
 ### Personal Communication Systems, Inc. (0810)
 * Personal Communication Systems, Inc. Twin USB Gamepad; USB (0810:e301)
