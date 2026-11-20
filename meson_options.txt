@@ -22,6 +22,7 @@ option('pid_codes', type: 'boolean', value: true, description: 'Install pid_code
 option('powera', type: 'boolean', value: true, description: 'Install powera udev rule')
 option('raspberry_pi_ltd', type: 'boolean', value: true, description: 'Install raspberry_pi_ltd udev rule')
 option('razer', type: 'boolean', value: true, description: 'Install razer udev rule')
+option('saitek', type: 'boolean', value: true, description: 'Install saitek udev rule')
 option('sony', type: 'boolean', value: true, description: 'Install sony udev rule')
 option('thrustmaster', type: 'boolean', value: true, description: 'Install thrustmaster udev rule')
 option('valve', type: 'boolean', value: true, description: 'Install valve udev rule')

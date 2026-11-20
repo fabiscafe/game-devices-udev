@@ -195,6 +195,9 @@ If you're having trouble, consider reaching out to a Linux community for assista
 * Razer Wolverine V2 Pro PS5 Mode; USB (1532:100B)
 * Razer Raion PS4 Fightpad (1532:1100)
 
+### Saitek PLC [+Logitech] (06a3)
+* Saitek / Logitech X52 Pro Flight Control System; USB (06a3:0762)
+
 ### Sony (054c)
 * Sony PlayStation Strikepack; USB (054c:05c5)
 * Sony PlayStation DualShock 3; Bluetooth; USB + Motion Sensors (054c:0268)
