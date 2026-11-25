@@ -34,6 +34,7 @@ rules_map = {
   'powera-gdu.rules' : 'powera',
   'raspberry_pi_ltd-gdu.rules' : 'raspberry_pi_ltd',
   'razer-gdu.rules' : 'razer',
+  'saitek-gdu.rules' : 'saitek',
   'sony-gdu.rules' : 'sony',
   'thrustmaster-gdu.rules' : 'thrustmaster',
   'uinput-dev-early-creation.rules' : 'uinput_dev_early_creation',
