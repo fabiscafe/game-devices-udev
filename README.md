@@ -30,8 +30,7 @@ Install the rules under `services.udev.packages` in the `configuration.nix` file
 3. Copy all the rule files (you need) from src to `/etc/udev/rules.d`.
 4. **Important:** Prefix each copied file with `71-`, for example `71-nintendo-gdu.rules`.
 5. Create the file `/etc/modules-load.d/uinput.conf` with the content `uinput`.
-6. Put `uinput` into that file.
-7. Reboot, or run as root: `udevadm control --reload`, `modprobe uinput` and `udevadm trigger`.
+6. Reboot, or run as root: `udevadm control --reload`, `modprobe uinput` and `udevadm trigger`.
 
 If everything was done correctly, it should work now!
 
@@ -112,7 +111,7 @@ If you're having trouble, consider reaching out to a Linux community for assista
 * HORIPAD mini 4; USB (0f0d:00ee)
 * HORI Alpha for PS5 (PS4 Mode); USB (0f0d:011c)
 * HORI Alpha for PS5 (PC Mode); USB (0f0d:011e)
-* HORI Wireless Pad ONYX PLUS; Bluetooth (0f0d:012d)
+* HORI Wireless Pad ONYX PLUS; USB 2.4GHz Adapter (0f0d:012b)
 * HORI Wireless Pad ONYX PLUS; USB (0f0d:012d)
 * HORI Alpha for PS5 (PS5 Mode); USB (0f0d:0184)
 * Hori Wireless HORIPAD for Steam; USB (0f0d:01ab)
@@ -125,7 +124,7 @@ If you're having trouble, consider reaching out to a Linux community for assista
 * Unknown (0bb4:030b)
 * Unknown (0bb4:030c)
 * Unknown (0bb4:030e)
-* HTC VIVE Cosmos; USB (0bb4:030e)(057e:0315)(057e:0323)
+* HTC VIVE Cosmos; USB (0bb4:0313, 0bb4:030e, 057e:0315, 057e:0323)
 
 ### Logitech (046d)
 * Logitech F310 Gamepad; USB (046d:c216)
@@ -175,7 +174,7 @@ If you're having trouble, consider reaching out to a Linux community for assista
 
 ### PowerA (20d6)
 * PowerA GameCube Style Wired Controller for Nintendo Switch; USB (20d6:a711)
-* PowerA Nintendo Switch Enhanced Wireless Controller; USB (20d6:a711)
+* PowerA Nintendo Switch Enhanced Wireless Controller; USB (20d6:a712)
 * PowerA Wireless Controller for Nintendo Switch; Bluetooth (NA:NA)
 * PowerA Zelda Wired Controller for Nintendo Switch; USB (20d6:a713)
 
@@ -251,16 +250,16 @@ If you're having trouble, consider reaching out to a Linux community for assista
 X-Mode keeps forcing S-mode (Nintendo Switch Pro Controller emulation) for some reason, recommended to use D-Mode with Bluetooth instead.
 
 ### 8BitDo SN30 Pro+
-In Android mode (START+B), if connected via cable the controller starts up, but gets removed by the kernel in most cases again. This does not happen all the time and there is nothing udev can do about.
+In Android mode (START+B), if connected via cable the controller starts up, but gets removed by the kernel in most cases again. This does not happen all the time and there is nothing udev can do about it.
 
 ### 8BitDo Pro 2 Wired
 #### B-Mode
-This is the only working mode on Linux. To use it you need to hold "B" **every time** you connect the controller or reboot the PC. Otherwise it'll start in Y-Mode and wont work.
+This is the only working mode on Linux. To use it you need to hold "B" **every time** you connect the controller or reboot the PC. Otherwise it'll start in Y-Mode and won't work.
 
 #### Steam
 B-Mode works with steam-input. It is however **important** that you set up the controller as **Generic Gamepad**
-It will ***not*** work if it's set up as X-Box Controller (thats default)
+It will ***not*** work if it's set up as Xbox Controller (that's default)
 
 ## Related Projects
 * [udev-joystick-blacklist](https://github.com/denilsonsa/udev-joystick-blacklist) - Fix for keyboard/mouse/tablet being detected as joystick in Linux.
-* [steam-devices](https://github.com/ValveSoftware/steam-devices) (Last Import: 2026-04-19) - List of devices Steam and SteamVR expects read/write permissions on.
+* [steam-devices](https://github.com/ValveSoftware/steam-devices) (Last Import: 2026-04-19) - List of devices Steam and SteamVR expect read/write permissions on.
