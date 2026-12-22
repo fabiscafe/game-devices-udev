@@ -15,9 +15,9 @@ ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="057e", ATTRS{idProduct}==
 # Nintendo Switch Pro Controller; Bluetooth; USB
 ACTION!="remove", KERNEL=="hidraw*", KERNELS=="*057E:2009*", MODE="0660", TAG+="uaccess"
 ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="2009", MODE="0660", TAG+="uaccess"
-# Grand access for some userspace tools, if connected via USB
+# Grant access for some userspace tools, if connected via USB
 ACTION!="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="057e", ATTR{idProduct}=="2009", ENV{ID_INPUT_JOYSTICK}="1", TAG+="uaccess"
-# Grand access to all input event nodes (gamepad + IMU motion sensors / gyro)
+# Grant access to all input event nodes (gamepad + IMU motion sensors / gyro)
 ACTION!="remove", SUBSYSTEM=="input", KERNELS=="*057E:2009*", TAG+="uaccess"
 ACTION!="remove", SUBSYSTEM=="input", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="2009", TAG+="uaccess"
 # Prevent iio-sensor-proxy from using the IMU as a screen rotation sensor
