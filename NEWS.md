@@ -3,6 +3,13 @@
 ### New
 ### Changes
 
+## X.Y
+### New
++ Support for Saitek / Logitech X52 Pro Flight Control System _by @leinardi in 27bf221cacc191279807e9c15a7b648b7bee7078_
+
+### Changes
++ Smaller fixes to lots of parts of the rules _by @fabiscafe in 28291ca030d82410d7ab273cdad1871eb72a4719, 5de7d4a4d3c9f5473fd1adaf1653706934cec8d7, cf3da70a52edc135b9d05653a1ad2ad79c76c0d0_
+
 ## 1.1
 ### New
 + Support for Switch Pro Controllers gyro _by @ffosilva in d2db4ee36c342b2afed11c6746106d44e6f520c6_
