@@ -3,11 +3,17 @@ ACTION!="remove", KERNEL=="hidraw*", KERNELS=="*18D1:9400*", MODE="0660", TAG+="
 ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="18d1", ATTRS{idProduct}=="9400", SUBSYSTEM=="hidraw", MODE="0660", TAG+="uaccess"
 ACTION!="remove", SUBSYSTEMS=="usb", ATTRS{idVendor}=="18d1", ATTRS{idProduct}=="9400", MODE="0660", TAG+="uaccess"
 
-# Google Stadia Controller Update
-# SDP protocol
-ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="1fc9", MODE="0660", TAG+="uaccess"
-ACTION!="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="1fc9", MODE="0660", TAG+="uaccess"
-ACTION!="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="0d28", MODE="0660", TAG+="uaccess"
-# Flashloader
-ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="15a2", MODE="0660", TAG+="uaccess"
-
+# Google Stadia Controller Firmware Update
+## Google's official update tool was shut down after December 31, 2025.
+## These rules also grant far too broad permissions, so they are
+## disabled. If you use a community flashing tool, you may want to
+## uncomment them.
+## Google Bootloader Mode
+# ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="18d1", ATTRS{idProduct}=="946b", SUBSYSTEM=="hidraw", MODE="0660", TAG+="uaccess"
+## SDP protocol
+# ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="1fc9", ATTRS{idProduct}=="0135", MODE="0660", TAG+="uaccess"
+# ACTION!="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="1fc9", ATTR{idProduct}=="0135", MODE="0660", TAG+="uaccess"
+## Flashloader
+# ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="15a2", ATTRS{idProduct}=="0073", MODE="0660", TAG+="uaccess"
+## Unknown rule.
+# ACTION!="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="0d28", MODE="0660", TAG+="uaccess"
