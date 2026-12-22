@@ -28,9 +28,10 @@ Install the rules under `services.udev.packages` in the `configuration.nix` file
 1. Download the [archive](https://codeberg.org/fabiscafe/game-devices-udev/archive/main.zip).
 2. Extract the archive.
 3. Copy all the rule files (you need) from src to `/etc/udev/rules.d`.
-4. Create another file: `/etc/modules-load.d/uinput.conf`.
-5. Put `uinput` into that file.
-6. Reboot.
+4. **Important:** Prefix each copied file with `71-`, for example `71-nintendo-gdu.rules`.
+5. Create the file `/etc/modules-load.d/uinput.conf` with the content `uinput`.
+6. Put `uinput` into that file.
+7. Reboot, or run as root: `udevadm control --reload`, `modprobe uinput` and `udevadm trigger`.
 
 If everything was done correctly, it should work now!
 
