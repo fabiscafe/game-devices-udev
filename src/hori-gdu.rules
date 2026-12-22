@@ -22,7 +22,7 @@ ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="0f0d", ATTRS{idProduct}==
 # HORI Alpha for PS5 (PC Mode); USB
 ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="0f0d", ATTRS{idProduct}=="011e", MODE="0660", TAG+="uaccess"
 
-# HORI Wireless Pad ONYX PLUS; Bluetooth
+# HORI Wireless Pad ONYX PLUS; USB 2.4Ghz Adapter
 ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="0f0d", ATTRS{idProduct}=="012b", MODE="0660", TAG+="uaccess"
 
 # HORI Wireless Pad ONYX PLUS; USB
