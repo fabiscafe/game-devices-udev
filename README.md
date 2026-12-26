@@ -153,7 +153,7 @@ If you're having trouble, consider reaching out to a Linux community for assista
 * Nintendo Switch Joy-Con (L); Bluetooth (057e:2006)
 * Nintendo Switch Joy-Con (R); Bluetooth (057e:2007)
 * Nintendo Switch Pro Controller; Bluetooth; USB (057e:2009)
-* Nintendo Switch Joy-Con Charging Grip (057e:200e)
+* Nintendo Switch Joy-Con Charging Grip; USB (057e:200e)
 * Nintendo Switch 2 Joy-Con (R); USB (057e:2066)
 * Nintendo Switch 2 Joy-Con (L); USB (057e:2067)
 * Nintendo Switch 2 Pro Controller; USB (057e:2069)
@@ -213,7 +213,7 @@ If you're having trouble, consider reaching out to a Linux community for assista
 * Sony PlayStation DualShock 4 Wireless Adapter; USB (054c:0ba0)
 * Sony DualSense Wireless-Controller; Bluetooth; USB (054c:0ce6)
 * Sony DualSense Edge Wireless-Controller; Bluetooth; USB (054c:0df2)
-* PlayStation VR (054c:09af)
+* PlayStation VR; USB (054c:09af)
 
 ### ThrustMaster, Inc. (044f)
 * Thrustmaster T.16000M Joystick (044f:b10a)
