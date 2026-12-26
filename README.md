@@ -151,6 +151,9 @@ If you're having trouble, consider reaching out to a Linux community for assista
 * Nintendo Switch Joy-Con (R); Bluetooth (057e:2007)
 * Nintendo Switch Pro Controller; Bluetooth; USB (057e:2009)
 * Nintendo Switch Joy-Con Charging Grip (057e:200e)
+* Nintendo Switch 2 Joy-Con (R); USB (057e:2066)
+* Nintendo Switch 2 Joy-Con (L); USB (057e:2067)
+* Nintendo Switch 2 Pro Controller; USB (057e:2069)
 * Nintendo Switch 2 GameCube Controller; USB (057e:2073)
 
 ### NVIDIA (0955)
