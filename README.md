@@ -1,9 +1,24 @@
 # game-devices-udev
 This repo contains udev rules to make supported controllers available with user-grade permissions.
 
-[![Packaging status](https://repology.org/badge/vertical-allrepos/game-devices-udev.svg?columns=4)](https://repology.org/project/game-devices-udev/versions)
+## Support This Project
+Keeping the rules up to date takes time. If this project helps you, please consider supporting my work 🫶
 
-## How to set it up?
+### Ko-fi
+One-time donations, PayPal supported.
+
+[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/R5R4CALOG)
+
+### Liberapay
+Recurring donations.
+
+[![Donate using Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/Fabiscafe/donate)
+![Liberapay patrons](https://img.shields.io/liberapay/patrons/fabiscafe?style=for-the-badge)
+
+## How To Install?
+Many distros package game-devices-udev in their own repositories.
+
+[![Packaging status](https://repology.org/badge/vertical-allrepos/game-devices-udev.svg?columns=4)](https://repology.org/project/game-devices-udev/versions)
 
 ### Arch Linux
 There is an [AUR package](https://aur.archlinux.org/packages/game-devices-udev/).
