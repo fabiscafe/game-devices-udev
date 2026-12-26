@@ -1,5 +1,11 @@
-# Valve generic(all) USB devices
+# HID nodes (hidraw*) of all Valve devices: USB (0003), Bluetooth (0005) and virtual (0006)
+ACTION!="remove", KERNEL=="hidraw*", KERNELS=="000[356]:28DE:*", MODE="0660", TAG+="uaccess"
+
+# Raw USB device nodes (/dev/bus/usb/) of all Valve devices
 ACTION!="remove", SUBSYSTEM=="usb", ATTRS{idVendor}=="28de", MODE="0660", TAG+="uaccess"
+
+# Input nodes (event*, js*) of all Valve devices, USB and Bluetooth
+ACTION!="remove", SUBSYSTEM=="input", ATTRS{id/vendor}=="28de", MODE="0660", TAG+="uaccess"
 
 # Valve Steam Controller Bootloader
 ACTION!="remove", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="28de", ATTRS{idProduct}=="1005|1007", MODE="0660", TAG+="uaccess"
@@ -7,10 +13,6 @@ ACTION!="remove", SUBSYSTEM=="tty", ATTRS{idVendor}=="28de", ATTRS{idProduct}=="
 
 # Allow wakeup from Valve devices (Steam Controller 2015 receiver, Steam Controller 2026 receiver, Steam Machine Bluetooth)
 ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="28de", ATTR{power/wakeup}="enabled"
-
-# Valve HID devices; Bluetooth; USB
-ACTION!="remove", KERNEL=="hidraw*", KERNELS=="*28DE:*", MODE="0660", TAG+="uaccess"
-ACTION!="remove", KERNEL=="hidraw*", ATTRS{idVendor}=="28de", MODE="0660", TAG+="uaccess"
 
 #### VR ####
 ACTION!="remove", KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="28de", ATTRS{idProduct}=="1043", MODE="0660", TAG+="uaccess"
