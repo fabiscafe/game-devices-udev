@@ -1,6 +1,8 @@
 # game-devices-udev
 This repo contains udev rules to make supported controllers available with user-grade permissions.
 
+[![Packaging status](https://repology.org/badge/vertical-allrepos/game-devices-udev.svg?columns=4)](https://repology.org/project/game-devices-udev/versions)
+
 ## How to set it up?
 
 ### Arch Linux
@@ -8,6 +10,7 @@ There is an [AUR package](https://aur.archlinux.org/packages/game-devices-udev/)
 
 ### NixOS
 Install the rules under `services.udev.packages` in the `configuration.nix` file.
+
 1. Add the following to your `configuration.nix`:
    ```nix
    services = {
