@@ -1,5 +1,4 @@
-project('game-controller-udev-rules',
-  version: '1.0',
+project('game-devices-udev',
   meson_version: '>=1.0',
   license: 'MIT'
 )
