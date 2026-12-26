@@ -1,5 +1,5 @@
 option('uinput_dev_early_creation', type: 'boolean', value: true, description: 'Install udev rule to load uinput early')
-option('udev_priority', type: 'integer', value: 71, description: 'Prefix priority for installed udev rules (e.g. 71 -> 71-filename.rules)')
+option('udev_priority', type: 'integer', value: 71, description: 'Prefix priority for installed udev rules, must be below 73 for uaccess to work (e.g. 71 -> 71-filename.rules)')
 
 option('8bitdo', type: 'boolean', value: true, description: 'Install 8bitdo udev rule')
 option('alpha_imaging_technology', type: 'boolean', value: true, description: 'Install alpha_imaging_technology udev rule')
