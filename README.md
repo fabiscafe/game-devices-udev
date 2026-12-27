@@ -55,24 +55,91 @@ Install the rules under `services.udev.packages` in the `configuration.nix` file
 If everything was done correctly, it should work now!
 
 ## Add My Device!
-### Create a Pull/Merge Request! (PR)
-Please create a PR with your verified, working rule. Every device should have its own PR. Do not forget to add your device to the README.md in this format:
-```
-# [VENDOR] [MARKETING-DEVICE-NAME]; {CONNECTION-TYPE}; {CONNECTION-TYPE} (VendorID:ProductID)
-```
-### Need Help Writing a Rule?
-If you're having trouble, consider reaching out to a Linux community for assistance. Here are some helpful steps to gather information:
+### Create A Pull/Merge Request (PR)
+Please create a PR with your verified, working rule. Every device should have its own PR.
 
-1. **Device Information**: Provide the exact (marketing) name and model number of your device; this is also needed for the README.md.
-2. **Monitor Device Events**: Run the following command before connecting or disconnecting your device to capture its information:
+#### Find Your Device Info
+Note the exact marketing name and model number of your device. You find them on the packaging or on the manufacturer's product page. The name reported by Linux often differs, so do not rely on it.
+
+Then connect your device and run the commands below.
+
+1. **IDs For HID Devices (USB And Bluetooth):**
    ```bash
-   udevadm monitor --property
+   grep -E 'HID_(ID|NAME)' /sys/class/hidraw/*/device/uevent
    ```
-3. **Device Details**: Use the following command to get detailed information about your device:
+   You will see all HID devices, including keyboards and mice. Look for the name of your controller. If unsure, run the command with and without the device connected and compare.
+
+   Example:
+   ```
+   /sys/class/hidraw/hidraw0/device/uevent:HID_ID=0003:00002DC8:00003109
+   /sys/class/hidraw/hidraw0/device/uevent:HID_NAME=8BitDo 8BitDo Pro 3 Receiver
+   /sys/class/hidraw/hidraw1/device/uevent:HID_ID=0005:0000046D:0000B023
+   /sys/class/hidraw/hidraw1/device/uevent:HID_NAME=Logitech Wireless Mouse MX Master 3
+   ```
+   Here the controller is `hidraw0`. Its `HID_ID` reads as `bus:vendor:product`:
+
+   |    Part    | Value  |             Meaning             |
+   |------------|--------|---------------------------------|
+   | Bus        | `0003` | USB (`0005` would be Bluetooth) |
+   | Vendor ID  | `2DC8` | last four digits                |
+   | Product ID | `3109` | last four digits                |
+
+2. **IDs For USB Devices:**
    ```bash
-   udevadm info --query=all --attribute-walk --name=/dev/input/js0
-   # /dev/input/js0 is the path of your device; it could also be /dev/input/js1 or something else.
+   lsusb
    ```
+   This lists all USB devices, including hubs and keyboards. Look for the name of your controller or receiver. Bluetooth devices do not show up here.
+
+   Example:
+   ```
+   Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+   Bus 001 Device 003: ID 2dc8:3109 8BitDo 8BitDo Pro 3 Receiver
+   Bus 008 Device 002: ID 046a:00df CHERRY MX BOARD 10.0N FL RGB Keyboard
+   ```
+   Here the controller is the second line. The part after `ID` reads as `vendor:product`, so the vendor ID is `2dc8` and the product ID is `3109`.
+
+   `Bus` and `Device` are only the current position on your computer. You do not need them.
+
+3. **Only If You Need Help: Collect More Details**
+
+   If you do not understand this output, save it to a file and attach it to your pull request or question.
+   ```bash
+   udevadm info --attribute-walk --name=/dev/hidraw0 > device-info.txt
+   ```
+   Replace `hidraw0` with the device you found in step 1. The file may contain serial numbers, so remove them before sharing.
+
+#### Write The Rule
+Add it to `src/<vendor>-gdu.rules`. These example rules work for most game controllers, such as gamepads, joysticks, arcade sticks, wheels and their wireless receivers.
+
+Start with the `hidraw` line and test your controller. Add the other lines only if it still does not work.
+
+```udev
+## hidraw (USB and Bluetooth), IDs in UPPERCASE
+# Sony PlayStation DualShock 4; Bluetooth; USB
+ACTION!="remove", KERNEL=="hidraw*", KERNELS=="*054C:05C4*", MODE="0660", TAG+="uaccess"
+```
+```
+## Raw USB access, IDs in lowercase
+# Sony PlayStation DualShock 4; USB
+ACTION!="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="054c", ATTR{idProduct}=="05c4", MODE="0660", TAG+="uaccess"
+```
+```
+## Only if the device is not detected as a joystick, IDs in lowercase
+# Sony PlayStation DualShock 4; Bluetooth; USB
+ACTION!="remove", SUBSYSTEM=="input", ATTRS{id/vendor}=="054c", ATTRS{id/product}=="05c4", ENV{ID_INPUT_JOYSTICK}="1", MODE="0660", TAG+="uaccess"
+```
+
+For a new vendor, also add it to `meson.build` and `meson_options.txt`.
+
+#### Update The README
+Add your device under "Supported Devices":
+```
+* Vendor Device Name; USB; Bluetooth (VendorID:ProductID)
+```
+
+### Need Help?
+Ask in a Linux community and include the results from steps 1 to 3.
+
 
 ## Supported Devices
 
