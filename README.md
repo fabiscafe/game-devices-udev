@@ -1,6 +1,8 @@
 # game-devices-udev
 This repo contains udev rules to make supported controllers available with user-grade permissions.
 
+Granting permissions via udev does not guarantee that a device will work. These rules are not device drivers.
+
 ## Support This Project
 Keeping the rules up to date takes time. If this project helps you, please consider supporting my work 🫶
 
